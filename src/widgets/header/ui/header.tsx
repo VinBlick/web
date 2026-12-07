@@ -71,9 +71,7 @@ export function Header() {
           <ButtonLink
             href="/#vin-check"
             onClick={() => setOpen(false)}
-            aria-hidden={vinInputOnScreen || undefined}
-            tabIndex={vinInputOnScreen ? -1 : undefined}
-            className={`hidden min-h-10 px-4 py-2 text-xs transition-opacity duration-200 sm:inline-flex ${vinInputOnScreen ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
+            className={`hidden min-h-10 px-4 py-2 text-xs sm:inline-flex ${vinInputOnScreen ? "sm:hidden" : ""}`}
           >
             VIN prüfen <ArrowRight size={14} />
           </ButtonLink>
