@@ -25,12 +25,12 @@ export function Header() {
       }}
       className="sticky top-0 z-30 border-b border-line bg-white"
     >
-      <div className="mx-auto flex h-[88px] max-w-[1200px] items-center justify-between gap-5 px-5 md:px-8">
+      <div className="mx-auto flex h-[88px] max-w-[1200px] items-center justify-between gap-3 px-5 sm:gap-5 md:px-8">
         <Link
           href="/"
           aria-label="VINblick Startseite"
           onClick={() => setOpen(false)}
-          className="relative h-[58px] w-[154px] shrink-0 overflow-hidden"
+          className="relative h-[50px] w-[132px] shrink-0 overflow-hidden min-[360px]:h-[58px] min-[360px]:w-[154px]"
         >
           <Image
             src="/images/logo.png"
@@ -56,8 +56,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
-          <span className="hidden text-xs font-semibold lg:block" lang="de">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <span className="text-xs font-semibold" lang="de">
             DE
           </span>
           <Link
