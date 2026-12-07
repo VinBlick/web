@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -7,12 +7,26 @@ import { Menu, X, UserRound, ArrowRight } from "lucide-react";
 import { navigation } from "@/shared/config/navigation";
 import { ButtonLink } from "@/shared/ui/button";
 import { SocialLinks } from "@/shared/ui/social-links";
+import { useVinInputOnScreen } from "@/shared/lib/vin-input-visibility";
 export function Header() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const vinInputOnScreen = useVinInputOnScreen();
   const open = openPath === pathname;
   const setOpen = (value: boolean) => setOpenPath(value ? pathname : null);
+  // a hash link to the hash already in the URL does not scroll again,
+  // so on the home page scroll to the VIN form explicitly
+  const goToVinCheck = (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    const target = document.getElementById("vin-check");
+    if (pathname !== "/" || !target) return;
+    event.preventDefault();
+    target.scrollIntoView({ block: "start" });
+    if (window.location.hash !== "#vin-check") {
+      window.history.replaceState(window.history.state, "", "#vin-check");
+    }
+  };
   return (
     <header
       onKeyDown={(event) => {
@@ -21,14 +35,14 @@ export function Header() {
           menuButton.current?.focus();
         }
       }}
-      className="relative z-20 border-b border-line bg-white"
+      className="sticky top-0 z-30 border-b border-line bg-white"
     >
-      <div className="mx-auto flex h-[88px] max-w-[1200px] items-center justify-between gap-5 px-5 md:px-8">
+      <div className="mx-auto flex h-[88px] max-w-[1200px] items-center justify-between gap-3 px-5 sm:gap-5 md:px-8">
         <Link
           href="/"
           aria-label="VINblick Startseite"
           onClick={() => setOpen(false)}
-          className="relative h-[58px] w-[154px] shrink-0 overflow-hidden"
+          className="relative h-[50px] w-[132px] shrink-0 overflow-hidden min-[360px]:h-[58px] min-[360px]:w-[154px]"
         >
           <Image
             src="/images/logo.png"
@@ -54,8 +68,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
-          <span className="hidden text-xs font-semibold lg:block" lang="de">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <span className="text-xs font-semibold" lang="de">
             DE
           </span>
           <Link
@@ -68,8 +82,8 @@ export function Header() {
           </Link>
           <ButtonLink
             href="/#vin-check"
-            onClick={() => setOpen(false)}
-            className="hidden min-h-10 px-4 py-2 text-xs sm:inline-flex"
+            onClick={goToVinCheck}
+            className={`hidden min-h-10 px-4 py-2 text-xs sm:inline-flex ${vinInputOnScreen ? "sm:hidden" : ""}`}
           >
             VIN prüfen <ArrowRight size={14} />
           </ButtonLink>
@@ -103,6 +117,13 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <ButtonLink
+            href="/#vin-check"
+            onClick={goToVinCheck}
+            className="mt-3 w-full sm:hidden"
+          >
+            VIN prüfen <ArrowRight size={16} />
+          </ButtonLink>
           <SocialLinks className="mt-4 border-t border-line px-3 pt-4" />
         </nav>
       ) : null}

@@ -1,6 +1,5 @@
 "use client";
-import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowRight,
@@ -9,8 +8,10 @@ import {
   CircleMinus,
   Info,
   Clock,
+  CarFront,
 } from "lucide-react";
-import { Button } from "@/shared/ui/button";
+import { Button, ButtonLink } from "@/shared/ui/button";
+import { useTrackVinInput } from "@/shared/lib/vin-input-visibility";
 import { formatDate } from "@/shared/lib/format";
 import { normalizeVin, validateVin, useVinDraft } from "@/entities/vehicle";
 import {
@@ -24,6 +25,8 @@ export function VinForm({ compact = false }: { compact?: boolean }) {
   const { vin, setVin } = useVinDraft();
   const [error, setError] = useState<string | null>(null);
   const client = useQueryClient();
+  const formRef = useRef<HTMLFormElement>(null);
+  useTrackVinInput(formRef);
   const mutation = useMutation({
     mutationFn: (value: string) => runVinCheck({ vin: value }),
     onSuccess: (data) => client.setQueryData(checkQueryKey(data.vin), data),
@@ -39,7 +42,13 @@ export function VinForm({ compact = false }: { compact?: boolean }) {
   const length = normalizeVin(vin).length;
 
   return (
-    <form method="post" onSubmit={submit} noValidate className="w-full">
+    <form
+      ref={formRef}
+      method="post"
+      onSubmit={submit}
+      noValidate
+      className="w-full"
+    >
       <label htmlFor="vin" className="mb-3 block text-sm font-bold">
         Fahrgestellnummer eingeben
       </label>
@@ -109,16 +118,32 @@ function CheckResult({
   // e.g. manufacturer service history: no free check, requested after purchase
   const afterPurchase = check.categories.filter(isAfterPurchase);
   const canBuy = check.anyDataFound || afterPurchase.length > 0;
-  const vehicle = [
-    check.vehicle.manufacturer,
-    check.vehicle.model,
-    check.vehicle.modelYear,
-  ]
+  const vehicleName = [check.vehicle.manufacturer, check.vehicle.model]
     .filter(Boolean)
     .join(" ");
   const next = `/preise?${new URLSearchParams({ vin: check.vin })}`;
   return (
     <div className="mt-3 rounded-md border border-line bg-white p-4 text-left text-sm">
+      {vehicleName ? (
+        <div className="mb-4 flex items-center gap-3 border-b border-line pb-4">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-brand text-white">
+            <CarFront size={22} aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs font-bold tracking-wide text-brand">
+              ERKANNTES FAHRZEUG
+            </p>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl leading-tight font-extrabold break-words text-ink md:text-2xl">
+              {vehicleName}
+              {check.vehicle.modelYear ? (
+                <span className="rounded bg-accent px-2 py-0.5 text-xs font-bold text-brand">
+                  {check.vehicle.modelYear}
+                </span>
+              ) : null}
+            </p>
+          </div>
+        </div>
+      ) : null}
       <p className="flex items-center gap-2 font-bold">
         {check.anyDataFound ? (
           <CircleCheck size={18} className="text-green-700" aria-hidden />
@@ -129,9 +154,11 @@ function CheckResult({
           ? "Für dieses Fahrzeug wurden Daten gefunden"
           : "Keine Daten gefunden"}
       </p>
-      <p className="mt-1 font-mono text-xs text-muted">
+      <p className="mt-1 font-mono text-xs break-all text-muted">
         {check.vin}
-        {vehicle ? ` · ${vehicle}` : null}
+        {!vehicleName && check.vehicle.modelYear
+          ? ` · ${check.vehicle.modelYear}`
+          : null}
       </p>
       {found.length ? (
         <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
@@ -180,12 +207,12 @@ function CheckResult({
         </p>
       ) : null}
       {canBuy ? (
-        <Link
+        <ButtonLink
           href={compact ? next : "#preise"}
-          className="mt-4 inline-flex items-center gap-2 font-semibold text-brand underline"
+          className="mt-4 w-full sm:w-auto"
         >
-          Details freischalten – Paket wählen <ArrowRight size={14} />
-        </Link>
+          Details freischalten – Paket wählen <ArrowRight size={16} />
+        </ButtonLink>
       ) : null}
       <p className="mt-3 text-xs text-muted">
         Die Vorschau ist kostenlos und zeigt nur, welche Daten vorhanden sind.

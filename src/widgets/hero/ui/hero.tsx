@@ -37,7 +37,7 @@ export function VehicleVisual() {
         className="object-cover"
       />
       <div className="absolute bottom-5 left-5 max-w-[250px] rounded bg-white p-4">
-        <p className="mb-2 text-[11px] font-bold tracking-wide text-brand">
+        <p className="mb-2 text-xs font-bold tracking-wide text-brand">
           FAHRZEUGDATEN
         </p>
         <p className="text-[19px] font-extrabold">Fahrzeug erkannt</p>
