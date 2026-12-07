@@ -94,7 +94,7 @@ export function PackageSelector({
                   className="sr-only"
                 />
                 {item.code === RECOMMENDED_PACKAGE ? (
-                  <span className="mb-2 inline-block bg-accent px-2 py-1 text-[11px] font-bold tracking-wide">
+                  <span className="mb-2 inline-block bg-accent px-2 py-1 text-xs font-bold tracking-wide">
                     AM BELIEBTESTEN
                   </span>
                 ) : null}

@@ -21,7 +21,7 @@ export function PaymentMethods({ footer = false }: { footer?: boolean }) {
   return (
     <ul
       aria-label="Zahlungsmethoden"
-      className={`flex flex-wrap items-center justify-center gap-2.5 font-bold ${footer ? "text-[11px] text-white" : "text-xs text-muted"}`}
+      className={`flex flex-wrap items-center justify-center gap-2.5 font-bold ${footer ? "text-xs text-white" : "text-xs text-muted"}`}
     >
       {enabled.map((m) => (
         <li

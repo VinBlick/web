@@ -7,10 +7,12 @@ import { Menu, X, UserRound, ArrowRight } from "lucide-react";
 import { navigation } from "@/shared/config/navigation";
 import { ButtonLink } from "@/shared/ui/button";
 import { SocialLinks } from "@/shared/ui/social-links";
+import { useVinInputOnScreen } from "@/shared/lib/vin-input-visibility";
 export function Header() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const vinInputOnScreen = useVinInputOnScreen();
   const open = openPath === pathname;
   const setOpen = (value: boolean) => setOpenPath(value ? pathname : null);
   return (
@@ -21,7 +23,7 @@ export function Header() {
           menuButton.current?.focus();
         }
       }}
-      className="relative z-20 border-b border-line bg-white"
+      className="sticky top-0 z-30 border-b border-line bg-white"
     >
       <div className="mx-auto flex h-[88px] max-w-[1200px] items-center justify-between gap-5 px-5 md:px-8">
         <Link
@@ -69,7 +71,9 @@ export function Header() {
           <ButtonLink
             href="/#vin-check"
             onClick={() => setOpen(false)}
-            className="hidden min-h-10 px-4 py-2 text-xs sm:inline-flex"
+            aria-hidden={vinInputOnScreen || undefined}
+            tabIndex={vinInputOnScreen ? -1 : undefined}
+            className={`hidden min-h-10 px-4 py-2 text-xs transition-opacity duration-200 sm:inline-flex ${vinInputOnScreen ? "pointer-events-none invisible opacity-0" : "opacity-100"}`}
           >
             VIN prüfen <ArrowRight size={14} />
           </ButtonLink>
