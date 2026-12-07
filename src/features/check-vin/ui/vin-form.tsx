@@ -133,10 +133,10 @@ function CheckResult({
             <p className="text-xs font-bold tracking-wide text-brand">
               ERKANNTES FAHRZEUG
             </p>
-            <p className="text-xl leading-tight font-extrabold break-words text-ink md:text-2xl">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl leading-tight font-extrabold break-words text-ink md:text-2xl">
               {vehicleName}
               {check.vehicle.modelYear ? (
-                <span className="ml-2 inline-block rounded bg-accent px-2 py-0.5 align-middle text-xs font-bold text-brand">
+                <span className="rounded bg-accent px-2 py-0.5 text-xs font-bold text-brand">
                   {check.vehicle.modelYear}
                 </span>
               ) : null}
