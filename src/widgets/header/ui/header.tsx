@@ -107,6 +107,13 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <ButtonLink
+            href="/#vin-check"
+            onClick={() => setOpen(false)}
+            className="mt-3 w-full sm:hidden"
+          >
+            VIN prüfen <ArrowRight size={16} />
+          </ButtonLink>
           <SocialLinks className="mt-4 border-t border-line px-3 pt-4" />
         </nav>
       ) : null}
