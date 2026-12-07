@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -15,6 +15,18 @@ export function Header() {
   const vinInputOnScreen = useVinInputOnScreen();
   const open = openPath === pathname;
   const setOpen = (value: boolean) => setOpenPath(value ? pathname : null);
+  // a hash link to the hash already in the URL does not scroll again,
+  // so on the home page scroll to the VIN form explicitly
+  const goToVinCheck = (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    const target = document.getElementById("vin-check");
+    if (pathname !== "/" || !target) return;
+    event.preventDefault();
+    target.scrollIntoView({ block: "start" });
+    if (window.location.hash !== "#vin-check") {
+      window.history.replaceState(window.history.state, "", "#vin-check");
+    }
+  };
   return (
     <header
       onKeyDown={(event) => {
@@ -70,7 +82,7 @@ export function Header() {
           </Link>
           <ButtonLink
             href="/#vin-check"
-            onClick={() => setOpen(false)}
+            onClick={goToVinCheck}
             className={`hidden min-h-10 px-4 py-2 text-xs sm:inline-flex ${vinInputOnScreen ? "sm:hidden" : ""}`}
           >
             VIN prüfen <ArrowRight size={14} />
@@ -107,7 +119,7 @@ export function Header() {
           ))}
           <ButtonLink
             href="/#vin-check"
-            onClick={() => setOpen(false)}
+            onClick={goToVinCheck}
             className="mt-3 w-full sm:hidden"
           >
             VIN prüfen <ArrowRight size={16} />
