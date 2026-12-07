@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/open-sans";
 
 @theme {
   --color-ink: #101827;
@@ -8,7 +8,7 @@
   --color-accent: #ffd400;
   --color-surface: #f5f7f8;
   --color-line: #dde1e5;
-  --font-sans: "Inter Variable", Inter, Arial, sans-serif;
+  --font-sans: "Open Sans Variable", "Open Sans", Arial, sans-serif;
 
   /* readable small sizes: 13px / 15px instead of Tailwind's 12px / 14px */
   --text-xs: 0.8125rem;
